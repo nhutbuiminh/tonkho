@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Cho phép đọc và ghi tất cả documents trong collection 'lop'
+    match /lop/{document=**} {
+      allow read, write: if true;
+    }
+    
+    // Cho phép đọc và ghi tất cả documents trong collection 'hangLop'
+    match /hangLop/{document=**} {
+      allow read, write: if true;
+    }
+    
+    // Deny all other access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+
+
